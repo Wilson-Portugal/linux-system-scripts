@@ -2,6 +2,38 @@
 
 set -e
 
+require_apt_os() {
+    local os_release="/etc/os-release"
+    local id="" id_like="" pretty_name=""
+
+    if [[ ! -r "$os_release" ]]; then
+        echo "Cannot read $os_release; aborting before sudo." >&2
+        return 1
+    fi
+
+    # Parse safely without sourcing arbitrary code into the current shell
+    id=$(sed -n 's/^ID=//p' "$os_release" | head -n1 | tr -d '"')
+    id_like=$(sed -n 's/^ID_LIKE=//p' "$os_release" | head -n1 | tr -d '"')
+    pretty_name=$(sed -n 's/^PRETTY_NAME=//p' "$os_release" | head -n1 | tr -d '"')
+
+    if ! command -v apt >/dev/null 2>&1; then
+        echo "apt not found on ${pretty_name:-this system}; aborting before sudo." >&2
+        return 1
+    fi
+
+    case " ${id,,} ${id_like,,} " in
+        *" debian "*|*" ubuntu "*|*" raspbian "*)
+            echo "Detected OS: ${pretty_name:-$id}"
+            echo
+            return 0
+            ;;
+        *)
+            echo "Unsupported OS (ID=${id:-unknown}, ID_LIKE=${id_like:-none}); aborting before sudo." >&2
+            return 1
+            ;;
+    esac
+}
+
 update_repositories() {
     echo "updating repositories";
     echo "---------------------";
@@ -20,6 +52,7 @@ is_upgradeable() {
     fi
 }
 
+require_apt_os
 upgrade_software() {
     echo "upgrading software";
     echo "------------------";
