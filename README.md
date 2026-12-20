@@ -1,7 +1,7 @@
 
 
 # linux-system-scripts
-Scripts to maintain in my $HOME/bin folder
+Scripts that I maintain in my `$HOME/bin` folder.
 
 ## schema_report.sh
 
