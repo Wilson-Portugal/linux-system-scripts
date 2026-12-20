@@ -4,6 +4,7 @@ set -euo pipefail
 REPO_RAW="https://raw.githubusercontent.com/Wilson-Portugal/linux-system-scripts/main"
 DEST_DIR="${HOME}/bin"
 SCRIPTS=(
+    "pull-scripts.sh"
     "schema_report.sh"
     "update.sh"
     "to-markdown.sh"
