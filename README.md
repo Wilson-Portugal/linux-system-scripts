@@ -22,3 +22,8 @@ A bash script to print a limited schema report of tables and views from an **SQL
 # If $HOME/bin is in your PATH
 schema_report.sh <database.db>
 ```
+## update.sh
+
+A bash script to perform a system update in a Debian based OS using the apt package manager.
+
+This script also maintains a file `apt.list` in the `$HOME` folder giving you a quick update to all of your apt repository items.
