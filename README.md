@@ -5,7 +5,7 @@ Scripts that I maintain in my `$HOME/bin` folder.
 
 ## schema_report.sh
 
-A bash script to print a limited schema report of tables and views from an SQLite database and save the output to a text file.
+A bash script to print a limited schema report of tables and views from an **SQLite database** and save the output to a text file.
 
 ### Why it's useful
 * Quickly documents database structure without dumping data
