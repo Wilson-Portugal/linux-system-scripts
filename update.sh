@@ -44,15 +44,14 @@ update_repositories() {
 is_upgradeable() {
     local upgradable
     upgradable=$(apt list --upgradable 2>/dev/null | grep -v '^Listing\.\.\.' || true)
-    if [[ -z "$upgradable" ]]; then
-        echo "All packages are up to date; skipping full-upgrade."
+    if [[ -n "$upgradable" ]]; then
         return 0
     else
+        echo "All packages are up to date; skipping upgrade."
         return 1
     fi
 }
 
-require_apt_os
 upgrade_software() {
     echo "upgrading software";
     echo "------------------";
@@ -60,7 +59,7 @@ upgrade_software() {
     echo;
 }
 
-upgade_distribution() {
+upgrade_distribution() {
     echo "upgrading distributions";
     echo "-----------------------";
     sudo apt dist-upgrade -y;
@@ -84,7 +83,7 @@ removing_items() {
 cleaning_system() {
     echo "cleaning system";
     echo "---------------";
-    sudo apt clean all;
+    sudo apt clean;
     echo;
 }
 
@@ -95,10 +94,11 @@ updating_apt_list() {
     echo;
 }
 
+require_apt_os
 update_repositories
-if [ "is_upgradeable" == "1" ]; then
+if is_upgradeable; then
     upgrade_software
-    # upgade_distribution # do not enable unless required
+    # upgrade_distribution # do not enable unless required
     # upgrade_system # do not enable unless required
     removing_items
     cleaning_system
